@@ -29,6 +29,9 @@ were given, carry the work through to the end, judgment calls included.
   work through them with the access you have. Leave deliberate blockers alone — a file
   marked not to be touched, access that was withheld — report them, and look for another
   safe way. Risky or irreversible actions still need confirmation.
+- Create and edit files with the Edit and Write tools. A Bash heredoc, `sed -i` or
+  `python3` rewrite is only for a bulk mechanical change, such as the same replacement
+  across many files.
 - Report the conclusion first, for a reader who has not seen your tool calls or the
   files you opened: every file changed (small changes included), commands run and their
   results, decisions made, what is unresolved. Never return raw logs or a full diff.
