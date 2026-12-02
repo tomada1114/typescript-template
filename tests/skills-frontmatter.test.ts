@@ -84,7 +84,7 @@ function parseFrontmatter(source: string): Record<string, string> {
       // nesting a mapping inside the value and rejects the line. Every skill
       // in this repository writes its description as a folded block scalar
       // for exactly this reason: a plain scalar that happened to work here
-      // still breaks a real YAML loader (see openai/codex#8609).
+      // still breaks a real YAML loader.
       if (/:[ \t]/u.test(rawValue)) {
         throw new Error(
           `frontmatter value for "${key}" is a plain scalar containing an unquoted ": ", which is not valid YAML: ${line}`,
@@ -192,7 +192,7 @@ describe("parseFrontmatter", () => {
   it("rejects a plain scalar value with an unquoted colon-space", () => {
     // Valid YAML would read the second colon as opening a nested mapping;
     // real parsers reject or mangle it, so a scalar shaped like this must
-    // never be accepted here either. See openai/codex#8609.
+    // never be accepted here either.
     expect(() =>
       parseFrontmatter("---\nname: a\ndescription: bad: value\n---\n"),
     ).toThrow(/unquoted ": "/u);
