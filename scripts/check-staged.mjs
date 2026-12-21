@@ -15,7 +15,7 @@
 // have a reason to fire on work someone meant to do.
 //
 // This script sees what actually reaches `git commit`, from any author — a
-// human, Codex, or any other tool. Two rules are deliberately not folded in
+// human, an agent, or any other tool. Two rules are deliberately not folded in
 // here, because a git diff cannot express them:
 //
 //   - Lockfile hand-editing. A regenerated lockfile (`pnpm install`) is an
