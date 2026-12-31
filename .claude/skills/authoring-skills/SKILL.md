@@ -12,8 +12,7 @@ description: >
 
 **Owns:** where a piece of agent guidance lives, and the shape of a skill or rule file.
 **Does not own:** the content of any one skill; the `.mjs` contract for a script a skill
-ships (`writing-repo-scripts`); `.claude/agents/`, which is generated outside this
-repository and never edited here.
+ships (`writing-repo-scripts`).
 
 ## Where guidance belongs
 
@@ -45,8 +44,7 @@ skill rather than adding a near-duplicate, and add none for a fact stated once.
   the words on the judgment the config cannot express.
 - Target 150 body lines, never over 200; a `references/*.md` file under 400 lines,
   linked relatively, one level deep.
-- Name sub-agents by tier (`executor`, `architect`, `scout`, `worker`), never a model or
-  effort.
+- A step handed to a sub-agent names no model or effort; it inherits the session's.
 - Do not name the template's sample exports in a description; a generated project
   deletes them.
 

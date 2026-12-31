@@ -12,9 +12,5 @@ tests/fixtures/
 pnpm-lock.yaml
 CHANGELOG.md
 
-# Sub-agent tier files generated outside this repository; reformatting them here
-# would only drift them from their source.
-.claude/agents/
-
 # Full working copies created by agent sessions; formatted in their own checkout.
 .claude/worktrees/

@@ -65,13 +65,13 @@ One issue, one branch (`<type>/<n>-<slug>`), one PR, from the up-to-date default
   anything, so a red baseline is not mistaken for a regression.
 - **Parallel:** one worktree per issue,
   `git worktree add .claude/worktrees/ship-<n> -b <branch>`, each with its own
-  `pnpm install`. Spawn one `executor` per issue in one message with the issue body, the
+  `pnpm install`. Spawn one sub-agent per issue in one message with the issue body, the
   branch, the worktree path, and "run the narrowest check while iterating and
-  `pnpm check:quick` last; do not push". Foundational or hard-to-specify work goes to
-  `architect` instead. Every GitHub operation stays in this session, one PR at a time.
+  `pnpm check:quick` last; do not push". Every GitHub operation stays in this session,
+  one PR at a time.
 
 Before moving on, check the result against every acceptance criterion in the issue. An
-unmet criterion goes back to the same worker (`SendMessage`), at most twice; a third
+unmet criterion goes back to the same sub-agent (`SendMessage`), at most twice; a third
 miss stops that issue and is reported.
 
 ## 4. Review
@@ -82,11 +82,11 @@ miss stops that issue and is reported.
 
 One pass per branch, before the PR; no re-review after the fix. `high` only when the
 change can lose data or alters the released public contract. `--fix` only in serial
-mode; in parallel mode send the accepted findings, numbered, to that branch's
-`executor`. When `/code-review` is unavailable, spawn one read-only `architect` with the
-branch diff and the issue, asking for every finding with a severity. Out-of-scope
-findings are kept for step 8, not fixed here. Re-run the narrowest check covering what
-the fix changed.
+mode; in parallel mode send the accepted findings, numbered, to that branch's sub-agent.
+When `/code-review` is unavailable, spawn one read-only sub-agent that did not write the
+change, with the branch diff and the issue, asking for every finding with a severity.
+Out-of-scope findings are kept for step 8, not fixed here. Re-run the narrowest check
+covering what the fix changed.
 
 ## 5. Open the PR
 
@@ -108,7 +108,7 @@ and passing for the current head. No checks registered, checks still pending, or
 for an older commit are not evidence: wait, or report.
 
 A failure: read the failing job's log (`gh run view <id> --log-failed`), fix the cause
-on the branch (yourself, or the same `executor`), push, watch again. At most three
+on the branch (yourself, or the same sub-agent), push, watch again. At most three
 repairs per PR. Never fix CI by weakening a gate (AGENTS.md).
 
 ## 7. Merge and confirm
