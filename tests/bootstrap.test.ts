@@ -106,9 +106,8 @@ function allFiles(root: string): string[] {
 // already be in the shape `prettier --check .` expects, or a forker's first
 // `pnpm check:quick` fails on a file they never edited (see #111). Honors
 // the generated tree's own `.gitignore`/`.prettierignore` and Prettier's
-// parser inference exactly the way the `prettier` CLI does, so build output,
-// the externally generated `.claude/agents/` tier files, and binary fixtures are skipped
-// the same way `pnpm format:check` skips them.
+// parser inference exactly the way the `prettier` CLI does, so build output
+// and binary fixtures are skipped the same way `pnpm format:check` skips them.
 async function assertGeneratedTreeIsFormatted(root: string): Promise<void> {
   const ignorePath = [".gitignore", ".prettierignore"]
     .map((name) => path.join(root, name))
@@ -553,10 +552,9 @@ describe("bootstrap profiles", () => {
     for (const [file, contents] of stableAiFiles) {
       expect(readFileSync(path.join(root, file), "utf8")).toBe(contents);
     }
-    // Every other part of the agent layer is inherited unchanged: the tier
-    // files, the path-scoped rules, and every skill but the bootstrap one.
+    // Every other part of the agent layer is inherited unchanged: the
+    // path-scoped rules and every skill but the bootstrap one.
     for (const inherited of [
-      ".claude/agents/executor.md",
       ".claude/rules/src.md",
       ".claude/rules/tests.md",
       ".claude/skills/create-pr/SKILL.md",

@@ -105,19 +105,9 @@ before designing it.
 Each skill under `.claude/skills/` owns one kind of work; its `description` says when.
 Skills are edited in place; `authoring-skills` holds how they are checked.
 
-`.claude/agents/` defines the sub-agent tiers `executor`, `architect`, `scout` and
-`worker`. Delegate by naming a tier as `subagent_type`, never with a bare `model`: each
-tier file carries its model, effort and instructions, and a bare `model` drops them.
-Pick the tier by its `description`. Most work needs no delegation, and a decision that
-needs this conversation stays with the main session. Repository prose names tiers by
-role only, never a model or an effort level.
-
-<!-- template-only:start -->
-
-The tier files are generated outside this repository from the owner's canonical tier
-definitions and arrive by pull request; never edit them by hand.
-
-<!-- template-only:end -->
+Do not split work by model: a sub-agent inherits this session's model and effort, so set
+neither when spawning one. Most work needs no delegation, and a decision that needs this
+conversation stays with the main session.
 
 ## Security and human approval
 

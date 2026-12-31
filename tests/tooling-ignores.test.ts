@@ -12,9 +12,7 @@ import vitestConfig from "../vitest.config.js";
 
 // `.claude/skills/` and `.claude/rules/` are hand-edited source, so every
 // tool must check them: a skill file that is checked nowhere drifts unlinted
-// and unformatted with CI green. `.claude/agents/` is the opposite case: the
-// tier files are generated outside this repository, and reformatting or
-// spell-fixing them here would only drift them from their source.
+// and unformatted with CI green.
 //
 // Both tools are asked through their own APIs rather than by spawning their
 // CLIs. A subprocess reports "ignored" and "could not run at all" with the same
@@ -22,7 +20,6 @@ import vitestConfig from "../vitest.config.js";
 // started — which is what the minimum-Node CI leg does to a nested `pnpm exec`.
 const repoRoot = fileURLToPath(new URL("..", import.meta.url));
 const skill = ".claude/skills/merge-dependabot";
-const tiers = ".claude/agents";
 const fixtures = "tests/fixtures/";
 
 type RuleSetting = number | readonly [number, ...unknown[]];
@@ -138,12 +135,8 @@ describe("the .claude entries in .prettierignore", () => {
     expect(await ignoredByPrettier(relative)).toBe(false);
   });
 
-  it.each([
-    ["a nested file under the tier directory", `${tiers}/nested/probe.md`],
-    ["a tier file", `${tiers}/executor.md`],
-    ["an agent-session worktree", ".claude/worktrees/probe/README.md"],
-  ])("ignores %s", async (_label, relative) => {
-    expect(await ignoredByPrettier(relative)).toBe(true);
+  it("ignores an agent-session worktree", async () => {
+    expect(await ignoredByPrettier(".claude/worktrees/probe/README.md")).toBe(true);
   });
 
   it("ignores the invalid JSON fixture", async () => {
@@ -171,8 +164,6 @@ describe("the generated/ignored tree stays consistent across tooling", () => {
   // usefully check either.
   const BUILD_OUTPUT = ["dist/", "coverage/", "docs/api/"];
 
-  // Tracked, but generated outside this repository: no tool here checks it.
-  const GENERATED_TIERS = ".claude/agents/";
   // Tracked, hand-edited source: every tool checks it.
   const AGENT_SOURCE = [".claude/skills/", ".claude/rules/"];
 
@@ -192,15 +183,8 @@ describe("the generated/ignored tree stays consistent across tooling", () => {
     },
   );
 
-  it.each([GENERATED_TIERS, ...AGENT_SOURCE])(
-    "does not gitignore the tracked %s",
-    (entry) => {
-      expect(gitignoreLines).not.toContain(entry);
-    },
-  );
-
-  it("excludes the externally generated .claude/agents tier files from typos, like Prettier", () => {
-    expect(typosExclude).toContain(GENERATED_TIERS);
+  it.each(AGENT_SOURCE)("does not gitignore the tracked %s", (entry) => {
+    expect(gitignoreLines).not.toContain(entry);
   });
 
   it.each(AGENT_SOURCE)("spell-checks the hand-edited %s", (entry) => {
